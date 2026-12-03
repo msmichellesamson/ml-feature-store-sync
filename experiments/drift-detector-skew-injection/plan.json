@@ -1,0 +1,27 @@
+{
+  "slug": "drift-detector-skew-injection",
+  "title": "Drift detector sensitivity across skew types",
+  "question": "How quickly and reliably does the existing drift detector catch the three canonical train/serve skew types (timing, logic, source-data)?",
+  "hypothesis": "The detector catches source-data skew (distribution shift) reliably, catches logic skew (unit/scale bugs) with a short delay, and produces false positives on timing skew because the online/offline streams are simply at different points of the same distribution. KS-based detection should have higher recall than PSI on subtle logic bugs but worse false-positive rate on timing skew.",
+  "method": "Generate a synthetic feature stream (N=10k events, 5 numeric + 2 categorical features) with a stable baseline distribution. Replay it through the existing drift_detector on three injection modes: (a) timing skew \u2014 online lags offline by k minutes with no distributional change; (b) logic skew \u2014 one feature silently scaled by 1.1x / unit-converted on the online side; (c) source-data skew \u2014 gradual mean shift in two features over the window. Compare KS, PSI, and a Wasserstein baseline from scipy; sweep window sizes {500, 1000, 2000}. Report detection latency (events until alert), precision/recall on a labeled timeline, and false-positive rate on the timing-skew scenario.",
+  "dataset": "Synthetic, generated in-script with numpy (seeded). No download.",
+  "metrics": [
+    "detection latency (events-to-alert)",
+    "precision/recall per skew type",
+    "false-positive rate on timing-only skew"
+  ],
+  "requirements": [
+    "numpy",
+    "scipy",
+    "scikit-learn",
+    "pandas",
+    "matplotlib"
+  ],
+  "expected_artifacts": [
+    "experiments/drift-detector-skew-injection/results.json",
+    "experiments/drift-detector-skew-injection/detection_latency.png",
+    "experiments/drift-detector-skew-injection/findings.md"
+  ],
+  "expected_runtime_seconds": 120,
+  "why_this_next": "The README explicitly calls out that 'the studying skew part of the goal hasn't actually started' and lists 'add a deliberate train/serve skew injection mode and measure how quickly the drift detector catches each kind' as the top next step. This turns the substrate into an actual measurement, and directly tests the stated intuition that most observed 'drift' is really timing skew \u2014 a falsifiable claim."
+}
