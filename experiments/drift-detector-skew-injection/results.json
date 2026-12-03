@@ -1,0 +1,416 @@
+{
+  "summary": {
+    "config": {
+      "n_events": 10000,
+      "numeric_features": [
+        "f_num_0",
+        "f_num_1",
+        "f_num_2",
+        "f_num_3",
+        "f_num_4"
+      ],
+      "categorical_features": [
+        "f_cat_0",
+        "f_cat_1"
+      ],
+      "window_sizes": [
+        500,
+        1000,
+        2000
+      ],
+      "ks_p_thresh": 0.01,
+      "psi_thresh": 0.2,
+      "wasserstein_thresh": 0.1,
+      "seed": 42,
+      "timing_lag_events": 500,
+      "logic_feature": "f_num_1",
+      "logic_scale": 1.1,
+      "logic_start": 4000,
+      "source_features": [
+        "f_num_0",
+        "f_num_3"
+      ],
+      "source_final_shift": 0.8,
+      "source_start": 3000
+    },
+    "headline": {
+      "ks": {
+        "timing": {
+          "mean_detection_latency_events": null,
+          "mean_precision": 0.0,
+          "mean_recall": 0.0,
+          "mean_false_positive_rate": 0.05000000000000001,
+          "detected_in_n_window_configs": 0,
+          "total_window_configs": 3
+        },
+        "logic": {
+          "mean_detection_latency_events": 0.0,
+          "mean_precision": 1.0,
+          "mean_recall": 1.0,
+          "mean_false_positive_rate": 0.0,
+          "detected_in_n_window_configs": 3,
+          "total_window_configs": 3
+        },
+        "source": {
+          "mean_detection_latency_events": 500.0,
+          "mean_precision": 0.9166666666666666,
+          "mean_recall": 0.9761904761904763,
+          "mean_false_positive_rate": 0.16666666666666666,
+          "detected_in_n_window_configs": 3,
+          "total_window_configs": 3
+        }
+      },
+      "psi": {
+        "timing": {
+          "mean_detection_latency_events": null,
+          "mean_precision": 0.0,
+          "mean_recall": 0.0,
+          "mean_false_positive_rate": 0.0,
+          "detected_in_n_window_configs": 0,
+          "total_window_configs": 3
+        },
+        "logic": {
+          "mean_detection_latency_events": null,
+          "mean_precision": 0.0,
+          "mean_recall": 0.0,
+          "mean_false_positive_rate": 0.0,
+          "detected_in_n_window_configs": 0,
+          "total_window_configs": 3
+        },
+        "source": {
+          "mean_detection_latency_events": 1500.0,
+          "mean_precision": 1.0,
+          "mean_recall": 0.8333333333333334,
+          "mean_false_positive_rate": 0.0,
+          "detected_in_n_window_configs": 3,
+          "total_window_configs": 3
+        }
+      },
+      "wasserstein": {
+        "timing": {
+          "mean_detection_latency_events": null,
+          "mean_precision": 0.0,
+          "mean_recall": 0.0,
+          "mean_false_positive_rate": 0.049999999999999996,
+          "detected_in_n_window_configs": 0,
+          "total_window_configs": 3
+        },
+        "logic": {
+          "mean_detection_latency_events": 0.0,
+          "mean_precision": 1.0,
+          "mean_recall": 1.0,
+          "mean_false_positive_rate": 0.0,
+          "detected_in_n_window_configs": 3,
+          "total_window_configs": 3
+        },
+        "source": {
+          "mean_detection_latency_events": 500.0,
+          "mean_precision": 1.0,
+          "mean_recall": 0.9761904761904763,
+          "mean_false_positive_rate": 0.0,
+          "detected_in_n_window_configs": 3,
+          "total_window_configs": 3
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "scenario": "timing",
+      "detector": "ks",
+      "window": 500,
+      "detection_idx": -1,
+      "n_alerts": 1,
+      "n_windows": 20,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_positive_rate": 0.05
+    },
+    {
+      "scenario": "timing",
+      "detector": "ks",
+      "window": 1000,
+      "detection_idx": -1,
+      "n_alerts": 1,
+      "n_windows": 10,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_positive_rate": 0.1
+    },
+    {
+      "scenario": "timing",
+      "detector": "ks",
+      "window": 2000,
+      "detection_idx": -1,
+      "n_alerts": 0,
+      "n_windows": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_positive_rate": 0.0
+    },
+    {
+      "scenario": "timing",
+      "detector": "psi",
+      "window": 500,
+      "detection_idx": -1,
+      "n_alerts": 0,
+      "n_windows": 20,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_positive_rate": 0.0
+    },
+    {
+      "scenario": "timing",
+      "detector": "psi",
+      "window": 1000,
+      "detection_idx": -1,
+      "n_alerts": 0,
+      "n_windows": 10,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_positive_rate": 0.0
+    },
+    {
+      "scenario": "timing",
+      "detector": "psi",
+      "window": 2000,
+      "detection_idx": -1,
+      "n_alerts": 0,
+      "n_windows": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_positive_rate": 0.0
+    },
+    {
+      "scenario": "timing",
+      "detector": "wasserstein",
+      "window": 500,
+      "detection_idx": -1,
+      "n_alerts": 3,
+      "n_windows": 20,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_positive_rate": 0.15
+    },
+    {
+      "scenario": "timing",
+      "detector": "wasserstein",
+      "window": 1000,
+      "detection_idx": -1,
+      "n_alerts": 0,
+      "n_windows": 10,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_positive_rate": 0.0
+    },
+    {
+      "scenario": "timing",
+      "detector": "wasserstein",
+      "window": 2000,
+      "detection_idx": -1,
+      "n_alerts": 0,
+      "n_windows": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_positive_rate": 0.0
+    },
+    {
+      "scenario": "logic",
+      "detector": "ks",
+      "window": 500,
+      "detection_idx": 0,
+      "n_alerts": 12,
+      "n_windows": 20,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positive_rate": 0.0
+    },
+    {
+      "scenario": "logic",
+      "detector": "ks",
+      "window": 1000,
+      "detection_idx": 0,
+      "n_alerts": 6,
+      "n_windows": 10,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positive_rate": 0.0
+    },
+    {
+      "scenario": "logic",
+      "detector": "ks",
+      "window": 2000,
+      "detection_idx": 0,
+      "n_alerts": 3,
+      "n_windows": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positive_rate": 0.0
+    },
+    {
+      "scenario": "logic",
+      "detector": "psi",
+      "window": 500,
+      "detection_idx": -1,
+      "n_alerts": 0,
+      "n_windows": 20,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_positive_rate": 0.0
+    },
+    {
+      "scenario": "logic",
+      "detector": "psi",
+      "window": 1000,
+      "detection_idx": -1,
+      "n_alerts": 0,
+      "n_windows": 10,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_positive_rate": 0.0
+    },
+    {
+      "scenario": "logic",
+      "detector": "psi",
+      "window": 2000,
+      "detection_idx": -1,
+      "n_alerts": 0,
+      "n_windows": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_positive_rate": 0.0
+    },
+    {
+      "scenario": "logic",
+      "detector": "wasserstein",
+      "window": 500,
+      "detection_idx": 0,
+      "n_alerts": 12,
+      "n_windows": 20,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positive_rate": 0.0
+    },
+    {
+      "scenario": "logic",
+      "detector": "wasserstein",
+      "window": 1000,
+      "detection_idx": 0,
+      "n_alerts": 6,
+      "n_windows": 10,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positive_rate": 0.0
+    },
+    {
+      "scenario": "logic",
+      "detector": "wasserstein",
+      "window": 2000,
+      "detection_idx": 0,
+      "n_alerts": 3,
+      "n_windows": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positive_rate": 0.0
+    },
+    {
+      "scenario": "source",
+      "detector": "ks",
+      "window": 500,
+      "detection_idx": 500,
+      "n_alerts": 13,
+      "n_windows": 20,
+      "precision": 1.0,
+      "recall": 0.9285714285714286,
+      "false_positive_rate": 0.0
+    },
+    {
+      "scenario": "source",
+      "detector": "ks",
+      "window": 1000,
+      "detection_idx": 0,
+      "n_alerts": 7,
+      "n_windows": 10,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positive_rate": 0.0
+    },
+    {
+      "scenario": "source",
+      "detector": "ks",
+      "window": 2000,
+      "detection_idx": 1000,
+      "n_alerts": 4,
+      "n_windows": 5,
+      "precision": 0.75,
+      "recall": 1.0,
+      "false_positive_rate": 0.5
+    },
+    {
+      "scenario": "source",
+      "detector": "psi",
+      "window": 500,
+      "detection_idx": 1500,
+      "n_alerts": 11,
+      "n_windows": 20,
+      "precision": 1.0,
+      "recall": 0.7857142857142857,
+      "false_positive_rate": 0.0
+    },
+    {
+      "scenario": "source",
+      "detector": "psi",
+      "window": 1000,
+      "detection_idx": 2000,
+      "n_alerts": 5,
+      "n_windows": 10,
+      "precision": 1.0,
+      "recall": 0.7142857142857143,
+      "false_positive_rate": 0.0
+    },
+    {
+      "scenario": "source",
+      "detector": "psi",
+      "window": 2000,
+      "detection_idx": 1000,
+      "n_alerts": 3,
+      "n_windows": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positive_rate": 0.0
+    },
+    {
+      "scenario": "source",
+      "detector": "wasserstein",
+      "window": 500,
+      "detection_idx": 500,
+      "n_alerts": 13,
+      "n_windows": 20,
+      "precision": 1.0,
+      "recall": 0.9285714285714286,
+      "false_positive_rate": 0.0
+    },
+    {
+      "scenario": "source",
+      "detector": "wasserstein",
+      "window": 1000,
+      "detection_idx": 0,
+      "n_alerts": 7,
+      "n_windows": 10,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positive_rate": 0.0
+    },
+    {
+      "scenario": "source",
+      "detector": "wasserstein",
+      "window": 2000,
+      "detection_idx": 1000,
+      "n_alerts": 3,
+      "n_windows": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positive_rate": 0.0
+    }
+  ]
+}
