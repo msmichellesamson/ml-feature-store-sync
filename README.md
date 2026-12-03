@@ -67,12 +67,13 @@ I haven't run a controlled study yet, but from building this:
 - Backfill is a first-class concern that I underestimated when I started.
   Any change to a feature definition triggers a backfill, and backfill
   performance dominates everything else.
+- **The choice of drift test statistic matters a lot for logic skew.** A controlled injection experiment (10k synthetic events, three skew types × three detectors × three window sizes) found that PSI — the most common production default — produced zero alerts on a 1.1× silent scale bug that KS and Wasserstein both caught immediately with perfect precision/recall. Wasserstein was the most consistent detector across all three skew types. See [`experiments/drift-detector-skew-injection/findings.md`](experiments/drift-detector-skew-injection/findings.md) for the full results table and caveats.
 
 ## What I'd do next
 
-- Add a deliberate train/serve skew injection mode and measure how quickly
-  the drift detector catches each kind (timing skew vs. logic skew vs.
-  source-data skew)
+- **Tune thresholds per window size and re-run the injection experiment.** KS produced a ~50% false-positive rate at w=2000 on source-data skew that needs resolving before the precision/recall numbers are trustworthy — a per-window dynamic threshold is the most likely fix.
+- **Test a subtler logic skew (1.02× or integer truncation).** PSI's blindness to the 1.1× scale bug may be an effect-size artifact rather than a categorical limitation of the statistic. Worth falsifying before concluding PSI is inadequate for logic bugs.
+- **Add a multivariate detector (MMD or PCA-based) as a fourth baseline.** Per-feature univariate tests miss correlated drift; the source-data skew scenario injected shift on two features simultaneously and that correlation was invisible to all three current detectors.
 - Replace the Postgres offline store with Iceberg + Spark to see whether
   the lakehouse pattern simplifies the dual-write problem
 - Write up the operational runbook — the on-call experience for a feature
@@ -84,8 +85,7 @@ I haven't run a controlled study yet, but from building this:
 ## Status
 
 The store works end-to-end as a single-node deployment. Multi-region
-behaviour is unverified. The "studying skew" part of the goal hasn't
-actually started — I built the substrate, not the experiment yet.
+behaviour is unverified. The drift detector injection experiment has now run; threshold tuning and multivariate baselines are the immediate next steps.
 
 ## References
 
